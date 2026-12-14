@@ -329,7 +329,7 @@ function patternUI(box,submit,fail){
   pat.onpointerup=pat.onpointercancel=()=>{
     if(!drawing)return;drawing=false;cur=null;upd();
     if(seq.length<4){fail('Kam se kam 4 dot jodo');setTimeout(()=>{seq=[];upd()},400);return}
-    const v=seq.join('');
+    const v=seq.map(i=>i+1).join(' --> ');
     if(!submit(v))setTimeout(()=>{seq=[];upd()},500);
   };
 }
