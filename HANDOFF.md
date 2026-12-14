@@ -9,11 +9,11 @@
 **Rules (user ke):**
 - Secret hash nahi hota, plain save (user ne bola)
 - SVG icons only, emoji nahi
-- Dark + light theme dono; palette cream (#FBF8F1) + blue (#0B57D0)
+- Dark + light theme dono
 - Hinglish, seedha jawab
 
 **Flow:** Home -> New lock -> Name + Type dropdown (PIN/Pattern/Password) -> secret set -> confirm -> saved. Home me item tap -> unlock screen.
 
-**Status:** v2 - theme Cream + Blue (developer.android.com jaisa). Device test pending.
+**Status:** v3 - custom dropdown popup (Chrome wala native nahi), PIN me koi max limit nahi (min 4). Theme Cream + Blue. Device test pending.
 
 **Baaki kaam:** device test result, fix agar kuch toot raha ho.
