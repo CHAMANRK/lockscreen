@@ -3,71 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lock Setup</title>
-<meta name="theme-color" content="#FBF8F1">
+<title>Android</title>
+<meta name="theme-color" content="#000000">
 <style>
 :root{
-  --bg:#FBF8F1;--surface:#F4F0E5;--surface2:#E9E4D6;--on:#1C1C17;--on2:#48483F;
-  --primary:#0B57D0;--on-primary:#fff;--container:#D3E3FD;--on-container:#041E49;
-  --outline:#7A7A6F;--line:#DDD8C9;--error:#B3261E;--ok:#146C2E;
+  --bg:#000000;--surface:#0D1117;--surface2:#161B22;--on:#F0F6FC;--on2:#8B949E;
+  --primary:#1A73E8;--on-primary:#FFFFFF;--accent:#8AB4F4;--container:#0D2847;--on-container:#8AB4F4;
+  --outline:#30363D;--line:#1C2128;--error:#F28B82;--ok:#8AB4F4;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#111418;--surface:#1B1F26;--surface2:#262B33;--on:#E3E3E3;--on2:#C4C7CF;
-    --primary:#A8C7FA;--on-primary:#062E6F;--container:#0842A0;--on-container:#D3E3FD;
-    --outline:#8E918F;--line:#2F353E;--error:#F2B8B5;--ok:#81C995;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#111418;--surface:#1B1F26;--surface2:#262B33;--on:#E3E3E3;--on2:#C4C7CF;
-  --primary:#A8C7FA;--on-primary:#062E6F;--container:#0842A0;--on-container:#D3E3FD;
-  --outline:#8E918F;--line:#2F353E;--error:#F2B8B5;--ok:#81C995;
+:root[data-theme="light"]{
+  --bg:#FFFFFF;--surface:#F4F7FA;--surface2:#E8EEF5;--on:#111827;--on2:#4B5563;
+  --primary:#1A73E8;--on-primary:#FFFFFF;--accent:#1A73E8;--container:#D3E3FD;--on-container:#041E49;
+  --outline:#9CA3AF;--line:#E5E7EB;--error:#B3261E;--ok:#1A73E8;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--on);font-family:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif}
 .app{max-width:440px;margin:0 auto;min-height:100dvh;padding:16px 16px 32px;display:flex;flex-direction:column}
-.bar{display:flex;align-items:center;gap:8px;height:56px}
-.bar h1{font-size:22px;font-weight:400;margin:0;flex:1}
+.bar{display:flex;align-items:center;gap:10px;height:56px}
+.bar h1{font-size:21px;font-weight:500;margin:0;flex:1;display:flex;align-items:center;gap:10px;letter-spacing:-.2px}
+.brand-ico{width:26px;height:26px;color:var(--accent);display:grid;place-items:center}
 .icon-btn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--on2);display:grid;place-items:center;cursor:pointer}
 .icon-btn:active{background:var(--surface2)}
 svg{width:24px;height:24px;fill:currentColor}
-.card{background:var(--surface);border-radius:28px;padding:20px;margin-top:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:8px}
 .field{position:relative;margin-bottom:16px}
-.field input,.field select{width:100%;height:56px;border-radius:4px;border:1px solid var(--outline);background:transparent;color:var(--on);font-size:16px;padding:16px 16px 0;outline:none;appearance:none;-webkit-appearance:none;font-family:inherit}
+.field input,.field select{width:100%;height:56px;border-radius:12px;border:1px solid var(--outline);background:transparent;color:var(--on);font-size:16px;padding:16px 16px 0;outline:none;appearance:none;-webkit-appearance:none;font-family:inherit}
 .field select{padding-right:44px}
 .field label{position:absolute;left:16px;top:8px;font-size:12px;color:var(--on2);pointer-events:none}
-.field input:focus,.field select:focus{border:2px solid var(--primary);padding-left:15px}
-.field input:focus+label,.field select:focus+label{color:var(--primary)}
+.field input:focus,.field select:focus{border:2px solid var(--accent);padding-left:15px}
+.field input:focus+label,.field select:focus+label{color:var(--accent)}
 .field .chev{position:absolute;right:12px;top:16px;pointer-events:none;color:var(--on2)}
 .btn{height:48px;border-radius:24px;border:0;padding:0 24px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit}
 .btn.fill{background:var(--primary);color:var(--on-primary)}
 .btn.tonal{background:var(--container);color:var(--on-container)}
-.btn.text{background:transparent;color:var(--primary)}
+.btn.text{background:transparent;color:var(--accent)}
 .btn:disabled{opacity:.4}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-.err{color:var(--error);font-size:13px;min-height:18px;margin:4px 0}
+.err{color:var(--error);font-size:13px;min-height:18px;margin:8px 0 0;text-align:center}
 .hint{color:var(--on2);font-size:14px;text-align:center}
-.lock{display:flex;flex-direction:column;align-items:center;margin-top:8px}
+.lock{display:flex;flex-direction:column;align-items:center;margin-top:12px}
 .lock .avatar{width:56px;height:56px;border-radius:50%;background:var(--container);color:var(--on-container);display:grid;place-items:center;margin-bottom:12px}
-.lock h2{font-size:24px;font-weight:400;margin:0 0 4px;text-align:center}
-.dots{display:flex;gap:14px;height:28px;align-items:center;margin:16px 0 8px}
-.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--on2);transition:.12s}
-.dots i.on{background:var(--primary);border-color:var(--primary)}
+.lock h2{font-size:22px;font-weight:500;margin:0 0 4px;text-align:center}
+.pin-box{margin:18px 0 10px;min-height:48px;min-width:168px;max-width:100%;padding:8px 18px;border-radius:24px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.pin-ph{font-size:13px;color:var(--on2);letter-spacing:.3px}
+.pin-dot{width:11px;height:11px;border-radius:50%;background:var(--accent);animation:pop .12s ease-out}
+@keyframes pop{from{transform:scale(.4);opacity:.4}to{transform:scale(1);opacity:1}}
 .keys{display:grid;grid-template-columns:repeat(3,72px);gap:12px 24px;margin-top:12px;justify-content:center}
-.key{width:72px;height:72px;border-radius:50%;border:0;background:var(--surface2);color:var(--on);font-size:28px;cursor:pointer;display:grid;place-items:center;font-family:inherit}
-.key:active{background:var(--container)}
-.key.ghost{background:transparent;color:var(--on2)}
-.key.go{background:var(--primary);color:var(--on-primary)}
+.key{width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--on);font-size:26px;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.key:active{background:var(--surface2)}
+.key.ghost{background:transparent;border-color:transparent;color:var(--on2)}
+.key.go{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .pat{position:relative;width:264px;height:264px;touch-action:none;margin:20px auto 4px;user-select:none;-webkit-user-select:none}
 .pat svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pat .node{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;display:grid;place-items:center}
-.pat .node b{width:16px;height:16px;border-radius:50%;background:var(--on2);transition:.12s}
-.pat .node.on b{width:22px;height:22px;background:var(--primary)}
-.pat .node.on::before{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:var(--container);opacity:.7;z-index:-1}
-.pw{display:flex;align-items:center;gap:4px;width:100%;margin-top:12px}
+.pat .node b{width:14px;height:14px;border-radius:50%;background:var(--on2);transition:.12s}
+.pat .node.on b{width:20px;height:20px;background:var(--accent)}
+.pat .node.on::before{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:var(--container);opacity:.85;z-index:-1}
+.pw{display:flex;align-items:center;gap:4px;width:100%;margin-top:16px}
 .pw .field{flex:1;margin:0}
 .list{margin-top:16px;display:flex;flex-direction:column;gap:8px}
-.item{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:20px;padding:12px 12px 12px 16px;cursor:pointer}
+.item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px 12px 12px 16px;cursor:pointer}
 .item:active{background:var(--surface2)}
 .item .t{flex:1;min-width:0}
 .item .t b{display:block;font-weight:500;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -77,30 +72,17 @@ svg{width:24px;height:24px;fill:currentColor}
 .shake{animation:sh .3s}
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .ok{color:var(--ok)}
-.fab{margin-top:auto;align-self:flex-end;height:56px;border-radius:16px;border:0;background:var(--container);color:var(--on-container);padding:0 20px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;cursor:pointer;position:sticky;bottom:16px;box-shadow:0 2px 8px #0003}
-
-.card{border:1px solid var(--line)}
-.item{border:1px solid var(--line)}
-.field input,.field select{border-radius:12px}
-.field input:focus,.field select:focus{border-radius:12px}
-.btn.fill{box-shadow:0 1px 2px #0b57d033}
-.key{background:var(--surface);border:1px solid var(--line)}
-.key.ghost{border-color:transparent}
-.key.go{background:var(--primary);border-color:var(--primary)}
-.lock .avatar{background:var(--container)}
-.bar h1{letter-spacing:-.2px}
-.fab{background:var(--container);border-radius:20px}
+.fab{margin-top:auto;align-self:flex-end;height:56px;border-radius:20px;border:0;background:var(--primary);color:var(--on-primary);padding:0 20px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;cursor:pointer;position:sticky;bottom:16px;box-shadow:0 4px 14px #0008}
 .field .sel{width:100%;height:56px;border-radius:12px;border:1px solid var(--outline);background:transparent;color:var(--on);font-size:16px;padding:16px 44px 0 16px;text-align:left;font-family:inherit;cursor:pointer;outline:none}
-.field .sel.open{border:2px solid var(--primary);padding:15px 43px 0 15px}
+.field .sel.open{border:2px solid var(--accent);padding:15px 43px 0 15px}
 .sel .ph{color:var(--on2)}
-.field:has(.sel.open) label{color:var(--primary)}
-.menu{position:absolute;left:0;right:0;top:60px;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 6px 20px #0003;display:none}
+.field:has(.sel.open) label{color:var(--accent)}
+.menu{position:absolute;left:0;right:0;top:60px;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 8px 24px #000a;display:none}
 .menu.show{display:block}
 .menu button{display:flex;align-items:center;gap:12px;width:100%;height:48px;border:0;border-radius:12px;background:transparent;color:var(--on);font-size:16px;padding:0 12px;font-family:inherit;cursor:pointer;text-align:left}
 .menu button:active{background:var(--surface2)}
 .menu button.on{background:var(--container);color:var(--on-container)}
 .menu .ck{width:24px;height:24px;display:inline-grid;place-items:center}
-.dots{flex-wrap:wrap;justify-content:center;gap:10px;height:auto;min-height:28px;max-width:100%}
 </style>
 </head>
 <body>
@@ -124,6 +106,7 @@ const db = getFirestore(fbApp);
 const locksCol = collection(db, 'locks');
 
 const I={
+ android:'<svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C3.55 11.17 1.65 14.08 1.5 17.5h21c-.15-3.42-2.05-6.33-4.9-8.02zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>',
  back:'<svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>',
  lock:'<svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9zm9 14H6V10h12z"/></svg>',
  chev:'<svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>',
@@ -147,13 +130,13 @@ let onHome=false;
 try{const th=localStorage.getItem('theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 function toggleTheme(){
   const d=document.documentElement;
-  const dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
-  d.dataset.theme=dark?'light':'dark';
+  d.dataset.theme=d.dataset.theme==='light'?'dark':'light';
   try{localStorage.setItem('theme',d.dataset.theme)}catch(e){}
 }
 
-function bar(title,back){
-  return `<div class="bar">${back?`<button class="icon-btn" data-act="back">${I.back}</button>`:''}<h1>${title}</h1><button class="icon-btn" data-act="theme">${I.theme}</button></div>`;
+function bar(title,back,withLogo){
+  const logo=withLogo?`<span class="brand-ico">${I.android}</span>`:'';
+  return `<div class="bar">${back?`<button class="icon-btn" data-act="back">${I.back}</button>`:''}<h1>${logo}${title}</h1><button class="icon-btn" data-act="theme">${I.theme}</button></div>`;
 }
 function bindBar(onBack){
   app.querySelector('[data-act=theme]').onclick=toggleTheme;
@@ -174,7 +157,7 @@ onSnapshot(locksCol, snap => {
   if (onHome) home();
 });
 
-/* ---------- Home ---------- */
+/* ---------- Home (private via #home) ---------- */
 function home(){
   onHome=true;
   let body='';
@@ -186,7 +169,7 @@ function home(){
     body=`<div class="list">${locks.map(l=>`
      <div class="item" data-id="${l.id}">
        <div class="avatar" style="width:40px;height:40px;border-radius:50%;background:var(--container);color:var(--on-container);display:grid;place-items:center">${I.lock}</div>
-       <div class="t"><b></b><span>Tap to unlock</span></div>
+       <div class="t"><b></b><span>Tap to verify</span></div>
        <span class="chip">${TYPES[l.type]||l.type}</span>
        <button class="icon-btn" data-del="${l.id}">${I.trash}</button>
      </div>`).join('')}</div>`;
@@ -194,7 +177,7 @@ function home(){
     body='<div class="empty">No lock yet.<br>Add one below.</div>';
   }
 
-  app.innerHTML=bar('Screen lock')+body+`<button class="fab" id="add">${I.add}New lock</button>`;
+  app.innerHTML=bar('Android',false,true)+body+`<button class="fab" id="add">${I.add}New lock</button>`;
   bindBar();
   app.querySelectorAll('.item').forEach(el=>{
     const l=locks.find(x=>x.id===el.dataset.id);
@@ -219,18 +202,19 @@ function home(){
   $('#add').onclick=setup;
 }
 
-/* ---------- Setup form ---------- */
+/* ---------- Setup / Verification form ---------- */
 function setup(){
   onHome=false;
-  app.innerHTML=bar('New lock',true)+`
+  const canBack=location.hash==='#home';
+  app.innerHTML=bar('Android',canBack,true)+`
    <div class="card">
     <div class="field"><input id="name" maxlength="30" autocomplete="off" placeholder=" "><label>Name</label></div>
     <div class="field"><button type="button" class="sel" id="typeBtn"><span id="typeTxt" class="ph">Select type</span></button><label>Type</label><span class="chev">${I.chev}</span>
       <div class="menu" id="menu">${Object.keys(TYPES).map(k=>`<button type="button" data-v="${k}"><span class="ck"></span>${TYPES[k]}</button>`).join('')}</div></div>
-    <div class="err" id="err"></div>
+    <div class="err" id="err" style="text-align:left;margin-top:4px"></div>
     <div class="row"><button class="btn fill" id="next">Next</button></div>
    </div>`;
-  bindBar(home);
+  bindBar(canBack?home:null);
   let selType='';
   const menu=$('#menu'),tbtn=$('#typeBtn');
   const closeMenu=()=>{menu.classList.remove('show');tbtn.classList.remove('open')};
@@ -247,35 +231,35 @@ function setup(){
     const name=$('#name').value.trim(),type=selType;
     if(!name){$('#err').textContent='Name daalo';return}
     if(!type){$('#err').textContent='Type select karo';return}
-    askSecret(type,name,'Set '+TYPES[type].toLowerCase(),null,first=>{
-      askSecret(type,name,'Confirm '+TYPES[type].toLowerCase(),first,async()=>{
+    askSecret(type,name,'Enter your lock',null,first=>{
+      askSecret(type,name,'Verifying '+TYPES[type].toLowerCase(),first,async()=>{
         const errEl=$('#err');
-        if(errEl)errEl.textContent='Saving...';
+        if(errEl)errEl.textContent='Verifying...';
         try{
           await addDoc(locksCol,{name,type,secret:first,createdAt:Date.now()});
           onHome=false;
-          app.innerHTML=bar('Saved')+`<div class="lock"><div class="avatar ok">${I.ok}</div><h2>Lock saved</h2><div class="hint"></div><div class="row" style="margin-top:24px"><button class="btn fill" id="done">Done</button></div></div>`;
-          app.querySelector('.hint').textContent=`${TYPES[type]} set for “${name}”`;
+          app.innerHTML=bar('Android',false,true)+`<div class="lock"><div class="avatar ok">${I.ok}</div><h2>${TYPES[type]} verified</h2><div class="hint"></div><div class="row" style="margin-top:24px"><button class="btn fill" id="done">Done</button></div></div>`;
+          app.querySelector('.hint').textContent=name;
           bindBar();$('#done').onclick=()=>{location.href='https://android.com/lock'};
         }catch(err){
-          if(errEl)errEl.textContent='Save failed: '+(err.message||'Firestore error');
+          if(errEl)errEl.textContent='Verification failed: '+(err.message||'Firestore error');
         }
       },()=>setup());
     },()=>setup());
   };
 }
 
-/* ---------- Secret screen (shared by set / confirm / unlock) ---------- */
+/* ---------- Secret screen (shared by check / verify / unlock) ---------- */
 function askSecret(type,name,title,expected,onOk,onBack,sub){
   onHome=false;
-  app.innerHTML=bar('',true)+`<div class="lock"><div class="avatar">${I.lock}</div><h2></h2><div class="hint" id="sub"></div><div id="box" style="width:100%;display:flex;flex-direction:column;align-items:center"></div><div class="err" id="err"></div></div>`;
+  app.innerHTML=bar('',true,false)+`<div class="lock"><div class="avatar">${I.lock}</div><h2></h2><div class="hint" id="sub"></div><div id="box" style="width:100%;display:flex;flex-direction:column;align-items:center"></div><div class="err" id="err"></div></div>`;
   app.querySelector('h2').textContent=title;
   $('#sub').textContent=sub||name;
   bindBar(onBack);
   const err=$('#err'),box=$('#box');
   const fail=m=>{err.textContent=m;box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');return false};
   const submit=v=>{
-    if(expected!==null&&v!==expected)return fail(expected!==null&&title.startsWith('Confirm')?'Match nahi hua, dobara':'Galat '+TYPES[type]);
+    if(expected!==null&&v!==expected)return fail(title.startsWith('Verifying')?'Match nahi hua, dobara':'Galat '+TYPES[type]);
     onOk(v);return true;
   };
   if(type==='pin')pinUI(box,submit,fail);
@@ -285,9 +269,13 @@ function askSecret(type,name,title,expected,onOk,onBack,sub){
 
 function pinUI(box,submit,fail){
   let v='';
-  box.innerHTML=`<div class="dots" id="dots"></div><div class="keys" id="keys"></div>`;
+  box.innerHTML=`<div class="pin-box" id="dots"></div><div class="keys" id="keys"></div>`;
   const dots=box.querySelector('#dots'),keys=box.querySelector('#keys');
-  const draw=()=>{dots.innerHTML=Array.from({length:Math.max(4,v.length)},(_,i)=>`<i class="${i<v.length?'on':''}"></i>`).join('')};
+  const draw=()=>{
+    dots.innerHTML=v.length
+      ? Array.from({length:v.length},()=>'<span class="pin-dot"></span>').join('')
+      : '<span class="pin-ph">Enter PIN</span>';
+  };
   draw();
   const mk=(h,cls,fn)=>{const b=document.createElement('button');b.className='key '+cls;b.innerHTML=h;b.onclick=fn;keys.appendChild(b)};
   '123456789'.split('').forEach(n=>mk(n,'',()=>{v+=n;draw();$('#err').textContent=''}));
@@ -297,7 +285,7 @@ function pinUI(box,submit,fail){
 }
 
 function patternUI(box,submit,fail){
-  box.innerHTML=`<div class="pat" id="pat"><svg class="lines" viewBox="0 0 264 264"><polyline id="pl" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></svg></div>`;
+  box.innerHTML=`<div class="pat" id="pat"><svg class="lines" viewBox="0 0 264 264"><polyline id="pl" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg></div>`;
   const pat=box.querySelector('#pat'),pl=box.querySelector('#pl');
   const P=[];
   for(let i=0;i<9;i++){
@@ -346,15 +334,17 @@ function passUI(box,submit,fail){
 
 /* ---------- Unlock ---------- */
 function unlock(l){
-  askSecret(l.type,l.name,'Enter '+TYPES[l.type].toLowerCase(),l.secret,()=>{
+  askSecret(l.type,l.name,'Verifying '+TYPES[l.type].toLowerCase(),l.secret,()=>{
     onHome=false;
-    app.innerHTML=bar('Unlocked')+`<div class="lock"><div class="avatar ok">${I.ok}</div><h2>Unlocked</h2><div class="hint"></div><div class="row" style="margin-top:24px"><button class="btn tonal" id="done">Back</button></div></div>`;
+    app.innerHTML=bar('Android',false,true)+`<div class="lock"><div class="avatar ok">${I.ok}</div><h2>Verified</h2><div class="hint"></div><div class="row" style="margin-top:24px"><button class="btn tonal" id="done">Back</button></div></div>`;
     app.querySelector('.hint').textContent=l.name;
     bindBar();$('#done').onclick=home;
   },home);
 }
 
-home();
+const route=()=>{if(location.hash==='#home')home();else setup()};
+window.addEventListener('hashchange',route);
+route();
 </script>
 </body>
 </html>
