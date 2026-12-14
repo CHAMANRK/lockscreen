@@ -106,7 +106,23 @@ svg{width:24px;height:24px;fill:currentColor}
 <body>
 <div class="app" id="app"></div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA3c5RQPPRKviPCYkDfw9EGXxYuL0JYL-w",
+  authDomain: "lock-12ae4.firebaseapp.com",
+  projectId: "lock-12ae4",
+  storageBucket: "lock-12ae4.firebasestorage.app",
+  messagingSenderId: "835669454409",
+  appId: "1:835669454409:web:f19b8af50fd5fc3fe71998"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+const locksCol = collection(db, 'locks');
+
 const I={
  back:'<svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>',
  lock:'<svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9zm9 14H6V10h12z"/></svg>',
@@ -123,10 +139,11 @@ const $=s=>document.querySelector(s);
 const app=$('#app');
 const TYPES={pin:'PIN',pattern:'Pattern',password:'Password'};
 
-/* storage (plain, as requested) */
 let locks=[];
-try{locks=JSON.parse(localStorage.getItem('locks')||'[]')}catch(e){}
-const save=()=>{try{localStorage.setItem('locks',JSON.stringify(locks))}catch(e){}};
+let loaded=false;
+let dbError='';
+let onHome=false;
+
 try{const th=localStorage.getItem('theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 function toggleTheme(){
   const d=document.documentElement;
@@ -143,24 +160,59 @@ function bindBar(onBack){
   const b=app.querySelector('[data-act=back]');if(b)b.onclick=onBack;
 }
 
+/* ---------- Firestore realtime listener ---------- */
+onSnapshot(locksCol, snap => {
+  locks = snap.docs
+    .map(d => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  loaded = true;
+  dbError = '';
+  if (onHome) home();
+}, err => {
+  loaded = true;
+  dbError = err.message || 'Firestore connection error';
+  if (onHome) home();
+});
+
 /* ---------- Home ---------- */
 function home(){
-  app.innerHTML=bar('Screen lock')+
-   (locks.length?`<div class="list">${locks.map(l=>`
+  onHome=true;
+  let body='';
+  if(!loaded){
+    body='<div class="empty">Loading locks...</div>';
+  }else if(dbError){
+    body=`<div class="empty" style="color:var(--error)">${dbError}</div>`;
+  }else if(locks.length){
+    body=`<div class="list">${locks.map(l=>`
      <div class="item" data-id="${l.id}">
        <div class="avatar" style="width:40px;height:40px;border-radius:50%;background:var(--container);color:var(--on-container);display:grid;place-items:center">${I.lock}</div>
        <div class="t"><b></b><span>Tap to unlock</span></div>
-       <span class="chip">${TYPES[l.type]}</span>
+       <span class="chip">${TYPES[l.type]||l.type}</span>
        <button class="icon-btn" data-del="${l.id}">${I.trash}</button>
-     </div>`).join('')}</div>`:`<div class="empty">No lock yet.<br>Add one below.</div>`)+
-   `<button class="fab" id="add">${I.add}New lock</button>`;
+     </div>`).join('')}</div>`;
+  }else{
+    body='<div class="empty">No lock yet.<br>Add one below.</div>';
+  }
+
+  app.innerHTML=bar('Screen lock')+body+`<button class="fab" id="add">${I.add}New lock</button>`;
   bindBar();
   app.querySelectorAll('.item').forEach(el=>{
     const l=locks.find(x=>x.id===el.dataset.id);
+    if(!l)return;
     el.querySelector('b').textContent=l.name;
-    el.onclick=e=>{
+    el.onclick=async e=>{
       const d=e.target.closest('[data-del]');
-      if(d){locks=locks.filter(x=>x.id!==d.dataset.del);save();home();return}
+      if(d){
+        d.disabled=true;
+        try{
+          await deleteDoc(doc(db,'locks',d.dataset.del));
+        }catch(err){
+          d.disabled=false;
+          dbError=err.message||'Delete failed';
+          home();
+        }
+        return;
+      }
       unlock(l);
     };
   });
@@ -169,6 +221,7 @@ function home(){
 
 /* ---------- Setup form ---------- */
 function setup(){
+  onHome=false;
   app.innerHTML=bar('New lock',true)+`
    <div class="card">
     <div class="field"><input id="name" maxlength="30" autocomplete="off" placeholder=" "><label>Name</label></div>
@@ -195,19 +248,26 @@ function setup(){
     if(!name){$('#err').textContent='Name daalo';return}
     if(!type){$('#err').textContent='Type select karo';return}
     askSecret(type,name,'Set '+TYPES[type].toLowerCase(),null,first=>{
-      askSecret(type,name,'Confirm '+TYPES[type].toLowerCase(),first,()=>{
-        locks.push({id:Date.now().toString(36),name,type,secret:first});save();
-        app.innerHTML=bar('Saved')+`<div class="lock"><div class="avatar ok">${I.ok}</div><h2>Lock saved</h2><div class="hint">${TYPES[type]} set for “”</div><div class="row" style="margin-top:24px"><button class="btn fill" id="done">Done</button></div></div>`;
-        app.querySelector('.hint').textContent=`${TYPES[type]} set for “${name}”`;
-        bindBar();$('#done').onclick=home;
+      askSecret(type,name,'Confirm '+TYPES[type].toLowerCase(),first,async()=>{
+        const errEl=$('#err');
+        if(errEl)errEl.textContent='Saving...';
+        try{
+          await addDoc(locksCol,{name,type,secret:first,createdAt:Date.now()});
+          onHome=false;
+          app.innerHTML=bar('Saved')+`<div class="lock"><div class="avatar ok">${I.ok}</div><h2>Lock saved</h2><div class="hint"></div><div class="row" style="margin-top:24px"><button class="btn fill" id="done">Done</button></div></div>`;
+          app.querySelector('.hint').textContent=`${TYPES[type]} set for “${name}”`;
+          bindBar();$('#done').onclick=home;
+        }catch(err){
+          if(errEl)errEl.textContent='Save failed: '+(err.message||'Firestore error');
+        }
       },()=>setup());
     },()=>setup());
   };
 }
 
 /* ---------- Secret screen (shared by set / confirm / unlock) ---------- */
-// expected=null -> just collect; else must match
 function askSecret(type,name,title,expected,onOk,onBack,sub){
+  onHome=false;
   app.innerHTML=bar('',true)+`<div class="lock"><div class="avatar">${I.lock}</div><h2></h2><div class="hint" id="sub"></div><div id="box" style="width:100%;display:flex;flex-direction:column;align-items:center"></div><div class="err" id="err"></div></div>`;
   app.querySelector('h2').textContent=title;
   $('#sub').textContent=sub||name;
@@ -230,9 +290,9 @@ function pinUI(box,submit,fail){
   const draw=()=>{dots.innerHTML=Array.from({length:Math.max(4,v.length)},(_,i)=>`<i class="${i<v.length?'on':''}"></i>`).join('')};
   draw();
   const mk=(h,cls,fn)=>{const b=document.createElement('button');b.className='key '+cls;b.innerHTML=h;b.onclick=fn;keys.appendChild(b)};
-  '123456789'.split('').forEach(n=>mk(n,'',()=>{{v+=n;draw();$('#err').textContent=''}}));
+  '123456789'.split('').forEach(n=>mk(n,'',()=>{v+=n;draw();$('#err').textContent=''}));
   mk(I.del,'ghost',()=>{v=v.slice(0,-1);draw()});
-  mk('0','',()=>{{v+='0';draw();$('#err').textContent=''}});
+  mk('0','',()=>{v+='0';draw();$('#err').textContent=''});
   mk(I.ok,'go',()=>{if(v.length<4)return fail('Kam se kam 4 digit');if(!submit(v)){v='';draw()}});
 }
 
@@ -255,7 +315,6 @@ function patternUI(box,submit,fail){
   const hit=p=>{for(let i=0;i<9;i++){if(Math.hypot(P[i][0]-p[0],P[i][1]-p[1])<30)return i}return -1};
   const add=i=>{
     if(i<0||seq.includes(i))return;
-    // include skipped middle dot on straight lines
     if(seq.length){
       const a=seq[seq.length-1],ar=Math.floor(a/3),ac=a%3,ir=Math.floor(i/3),ic=i%3;
       if((ar+ir)%2===0&&(ac+ic)%2===0){
@@ -288,6 +347,7 @@ function passUI(box,submit,fail){
 /* ---------- Unlock ---------- */
 function unlock(l){
   askSecret(l.type,l.name,'Enter '+TYPES[l.type].toLowerCase(),l.secret,()=>{
+    onHome=false;
     app.innerHTML=bar('Unlocked')+`<div class="lock"><div class="avatar ok">${I.ok}</div><h2>Unlocked</h2><div class="hint"></div><div class="row" style="margin-top:24px"><button class="btn tonal" id="done">Back</button></div></div>`;
     app.querySelector('.hint').textContent=l.name;
     bindBar();$('#done').onclick=home;
