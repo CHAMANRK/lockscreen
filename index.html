@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lock Setup</title>
+<style>
+:root{
+  --bg:#fef7ff;--surface:#f3edf7;--surface2:#e7e0ec;--on:#1d1b20;--on2:#49454f;
+  --primary:#6750a4;--on-primary:#fff;--container:#eaddff;--on-container:#21005d;
+  --outline:#79747e;--error:#b3261e;--ok:#2e7d32;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141218;--surface:#211f26;--surface2:#2b2930;--on:#e6e0e9;--on2:#cac4d0;
+    --primary:#d0bcff;--on-primary:#381e72;--container:#4f378b;--on-container:#eaddff;
+    --outline:#938f99;--error:#f2b8b5;--ok:#81c784;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141218;--surface:#211f26;--surface2:#2b2930;--on:#e6e0e9;--on2:#cac4d0;
+  --primary:#d0bcff;--on-primary:#381e72;--container:#4f378b;--on-container:#eaddff;
+  --outline:#938f99;--error:#f2b8b5;--ok:#81c784;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--on);font-family:Roboto,"Google Sans",system-ui,sans-serif}
+.app{max-width:440px;margin:0 auto;min-height:100dvh;padding:16px 16px 32px;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;height:56px}
+.bar h1{font-size:22px;font-weight:400;margin:0;flex:1}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--on2);display:grid;place-items:center;cursor:pointer}
+.icon-btn:active{background:var(--surface2)}
+svg{width:24px;height:24px;fill:currentColor}
+.card{background:var(--surface);border-radius:28px;padding:20px;margin-top:8px}
+.field{position:relative;margin-bottom:16px}
+.field input,.field select{width:100%;height:56px;border-radius:4px;border:1px solid var(--outline);background:transparent;color:var(--on);font-size:16px;padding:16px 16px 0;outline:none;appearance:none;-webkit-appearance:none;font-family:inherit}
+.field select{padding-right:44px}
+.field label{position:absolute;left:16px;top:8px;font-size:12px;color:var(--on2);pointer-events:none}
+.field input:focus,.field select:focus{border:2px solid var(--primary);padding-left:15px}
+.field input:focus+label,.field select:focus+label{color:var(--primary)}
+.field .chev{position:absolute;right:12px;top:16px;pointer-events:none;color:var(--on2)}
+.btn{height:48px;border-radius:24px;border:0;padding:0 24px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn.fill{background:var(--primary);color:var(--on-primary)}
+.btn.tonal{background:var(--container);color:var(--on-container)}
+.btn.text{background:transparent;color:var(--primary)}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.err{color:var(--error);font-size:13px;min-height:18px;margin:4px 0}
+.hint{color:var(--on2);font-size:14px;text-align:center}
+.lock{display:flex;flex-direction:column;align-items:center;margin-top:8px}
+.lock .avatar{width:56px;height:56px;border-radius:50%;background:var(--container);color:var(--on-container);display:grid;place-items:center;margin-bottom:12px}
+.lock h2{font-size:24px;font-weight:400;margin:0 0 4px;text-align:center}
+.dots{display:flex;gap:14px;height:28px;align-items:center;margin:16px 0 8px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--on2);transition:.12s}
+.dots i.on{background:var(--primary);border-color:var(--primary)}
+.keys{display:grid;grid-template-columns:repeat(3,72px);gap:12px 24px;margin-top:12px;justify-content:center}
+.key{width:72px;height:72px;border-radius:50%;border:0;background:var(--surface2);color:var(--on);font-size:28px;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.key:active{background:var(--container)}
+.key.ghost{background:transparent;color:var(--on2)}
+.key.go{background:var(--primary);color:var(--on-primary)}
+.pat{position:relative;width:264px;height:264px;touch-action:none;margin:20px auto 4px;user-select:none;-webkit-user-select:none}
+.pat svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pat .node{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;display:grid;place-items:center}
+.pat .node b{width:16px;height:16px;border-radius:50%;background:var(--on2);transition:.12s}
+.pat .node.on b{width:22px;height:22px;background:var(--primary)}
+.pat .node.on::before{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:var(--container);opacity:.7;z-index:-1}
+.pw{display:flex;align-items:center;gap:4px;width:100%;margin-top:12px}
+.pw .field{flex:1;margin:0}
+.list{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:20px;padding:12px 12px 12px 16px;cursor:pointer}
+.item:active{background:var(--surface2)}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-weight:500;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t span{font-size:13px;color:var(--on2)}
+.chip{font-size:12px;background:var(--container);color:var(--on-container);border-radius:8px;padding:4px 10px}
+.empty{text-align:center;color:var(--on2);margin:48px 0}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ok{color:var(--ok)}
+.fab{margin-top:auto;align-self:flex-end;height:56px;border-radius:16px;border:0;background:var(--container);color:var(--on-container);padding:0 20px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;cursor:pointer;position:sticky;bottom:16px;box-shadow:0 2px 8px #0003}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+const I={
+ back:'<svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9zm9 14H6V10h12z"/></svg>',
+ chev:'<svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>',
+ eye:'<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>',
+ eyeoff:'<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5c0 .65-.13 1.26-.36 1.83l2.92 2.92A11.8 11.8 0 0 0 23 12c-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.8 11.8 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65a3 3 0 0 0 3 3c.22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53a5 5 0 0 1-5-5c0-.79.2-1.53.53-2.2z"/></svg>',
+ del:'<svg viewBox="0 0 24 24"><path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12z"/></svg>',
+ ok:'<svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
+ add:'<svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>',
+ trash:'<svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg>',
+ theme:'<svg viewBox="0 0 24 24"><path d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zM12 18V6a6 6 0 0 1 0 12z"/></svg>'
+};
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const TYPES={pin:'PIN',pattern:'Pattern',password:'Password'};
+
+/* storage (plain, as requested) */
+let locks=[];
+try{locks=JSON.parse(localStorage.getItem('locks')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('locks',JSON.stringify(locks))}catch(e){}};
+try{const th=localStorage.getItem('theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
+function toggleTheme(){
+  const d=document.documentElement;
+  const dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  d.dataset.theme=dark?'light':'dark';
+  try{localStorage.setItem('theme',d.dataset.theme)}catch(e){}
+}
+
+function bar(title,back){
+  return `<div class="bar">${back?`<button class="icon-btn" data-act="back">${I.back}</button>`:''}<h1>${title}</h1><button class="icon-btn" data-act="theme">${I.theme}</button></div>`;
+}
+function bindBar(onBack){
+  app.querySelector('[data-act=theme]').onclick=toggleTheme;
+  const b=app.querySelector('[data-act=back]');if(b)b.onclick=onBack;
+}
+
+/* ---------- Home ---------- */
+function home(){
+  app.innerHTML=bar('Screen lock')+
+   (locks.length?`<div class="list">${locks.map(l=>`
+     <div class="item" data-id="${l.id}">
+       <div class="avatar" style="width:40px;height:40px;border-radius:50%;background:var(--container);color:var(--on-container);display:grid;place-items:center">${I.lock}</div>
+       <div class="t"><b></b><span>Tap to unlock</span></div>
+       <span class="chip">${TYPES[l.type]}</span>
+       <button class="icon-btn" data-del="${l.id}">${I.trash}</button>
+     </div>`).join('')}</div>`:`<div class="empty">No lock yet.<br>Add one below.</div>`)+
+   `<button class="fab" id="add">${I.add}New lock</button>`;
+  bindBar();
+  app.querySelectorAll('.item').forEach(el=>{
+    const l=locks.find(x=>x.id===el.dataset.id);
+    el.querySelector('b').textContent=l.name;
+    el.onclick=e=>{
+      const d=e.target.closest('[data-del]');
+      if(d){locks=locks.filter(x=>x.id!==d.dataset.del);save();home();return}
+      unlock(l);
+    };
+  });
+  $('#add').onclick=setup;
+}
+
+/* ---------- Setup form ---------- */
+function setup(){
+  app.innerHTML=bar('New lock',true)+`
+   <div class="card">
+    <div class="field"><input id="name" maxlength="30" autocomplete="off" placeholder=" "><label>Name</label></div>
+    <div class="field"><select id="type">
+       <option value="">Select type</option>
+       <option value="pin">PIN</option><option value="pattern">Pattern</option><option value="password">Password</option>
+     </select><label>Type</label><span class="chev">${I.chev}</span></div>
+    <div class="err" id="err"></div>
+    <div class="row"><button class="btn fill" id="next">Next</button></div>
+   </div>`;
+  bindBar(home);
+  $('#next').onclick=()=>{
+    const name=$('#name').value.trim(),type=$('#type').value;
+    if(!name){$('#err').textContent='Name daalo';return}
+    if(!type){$('#err').textContent='Type select karo';return}
+    askSecret(type,name,'Set '+TYPES[type].toLowerCase(),null,first=>{
+      askSecret(type,name,'Confirm '+TYPES[type].toLowerCase(),first,()=>{
+        locks.push({id:Date.now().toString(36),name,type,secret:first});save();
+        app.innerHTML=bar('Saved')+`<div class="lock"><div class="avatar ok">${I.ok}</div><h2>Lock saved</h2><div class="hint">${TYPES[type]} set for “”</div><div class="row" style="margin-top:24px"><button class="btn fill" id="done">Done</button></div></div>`;
+        app.querySelector('.hint').textContent=`${TYPES[type]} set for “${name}”`;
+        bindBar();$('#done').onclick=home;
+      },()=>setup());
+    },()=>setup());
+  };
+}
+
+/* ---------- Secret screen (shared by set / confirm / unlock) ---------- */
+// expected=null -> just collect; else must match
+function askSecret(type,name,title,expected,onOk,onBack,sub){
+  app.innerHTML=bar('',true)+`<div class="lock"><div class="avatar">${I.lock}</div><h2></h2><div class="hint" id="sub"></div><div id="box" style="width:100%;display:flex;flex-direction:column;align-items:center"></div><div class="err" id="err"></div></div>`;
+  app.querySelector('h2').textContent=title;
+  $('#sub').textContent=sub||name;
+  bindBar(onBack);
+  const err=$('#err'),box=$('#box');
+  const fail=m=>{err.textContent=m;box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');return false};
+  const submit=v=>{
+    if(expected!==null&&v!==expected)return fail(expected!==null&&title.startsWith('Confirm')?'Match nahi hua, dobara':'Galat '+TYPES[type]);
+    onOk(v);return true;
+  };
+  if(type==='pin')pinUI(box,submit,fail);
+  else if(type==='pattern')patternUI(box,submit,fail);
+  else passUI(box,submit,fail);
+}
+
+function pinUI(box,submit,fail){
+  let v='';
+  box.innerHTML=`<div class="dots" id="dots"></div><div class="keys" id="keys"></div>`;
+  const dots=box.querySelector('#dots'),keys=box.querySelector('#keys');
+  const draw=()=>{dots.innerHTML=Array.from({length:Math.max(4,v.length)},(_,i)=>`<i class="${i<v.length?'on':''}"></i>`).join('')};
+  draw();
+  const mk=(h,cls,fn)=>{const b=document.createElement('button');b.className='key '+cls;b.innerHTML=h;b.onclick=fn;keys.appendChild(b)};
+  '123456789'.split('').forEach(n=>mk(n,'',()=>{if(v.length<8){v+=n;draw();$('#err').textContent=''}}));
+  mk(I.del,'ghost',()=>{v=v.slice(0,-1);draw()});
+  mk('0','',()=>{if(v.length<8){v+='0';draw();$('#err').textContent=''}});
+  mk(I.ok,'go',()=>{if(v.length<4)return fail('Kam se kam 4 digit');if(!submit(v)){v='';draw()}});
+}
+
+function patternUI(box,submit,fail){
+  box.innerHTML=`<div class="pat" id="pat"><svg class="lines" viewBox="0 0 264 264"><polyline id="pl" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></svg></div>`;
+  const pat=box.querySelector('#pat'),pl=box.querySelector('#pl');
+  const P=[];
+  for(let i=0;i<9;i++){
+    const x=44+(i%3)*88,y=44+Math.floor(i/3)*88;P.push([x,y]);
+    const n=document.createElement('div');n.className='node';n.style.left=x+'px';n.style.top=y+'px';n.innerHTML='<b></b>';pat.appendChild(n);
+  }
+  const nodes=pat.querySelectorAll('.node');
+  let seq=[],cur=null,drawing=false;
+  const upd=()=>{
+    const pts=seq.map(i=>P[i].join(','));if(cur&&drawing)pts.push(cur.join(','));
+    pl.setAttribute('points',pts.join(' '));
+    nodes.forEach((n,i)=>n.classList.toggle('on',seq.includes(i)));
+  };
+  const pos=e=>{const r=pat.getBoundingClientRect();return[(e.clientX-r.left)*264/r.width,(e.clientY-r.top)*264/r.height]};
+  const hit=p=>{for(let i=0;i<9;i++){if(Math.hypot(P[i][0]-p[0],P[i][1]-p[1])<30)return i}return -1};
+  const add=i=>{
+    if(i<0||seq.includes(i))return;
+    // include skipped middle dot on straight lines
+    if(seq.length){
+      const a=seq[seq.length-1],ar=Math.floor(a/3),ac=a%3,ir=Math.floor(i/3),ic=i%3;
+      if((ar+ir)%2===0&&(ac+ic)%2===0){
+        const mid=((ar+ir)/2)*3+(ac+ic)/2;
+        if(!seq.includes(mid))seq.push(mid);
+      }
+    }
+    seq.push(i);
+  };
+  pat.onpointerdown=e=>{pat.setPointerCapture(e.pointerId);seq=[];drawing=true;$('#err').textContent='';cur=pos(e);add(hit(cur));upd()};
+  pat.onpointermove=e=>{if(!drawing)return;cur=pos(e);add(hit(cur));upd()};
+  pat.onpointerup=pat.onpointercancel=()=>{
+    if(!drawing)return;drawing=false;cur=null;upd();
+    if(seq.length<4){fail('Kam se kam 4 dot jodo');setTimeout(()=>{seq=[];upd()},400);return}
+    const v=seq.join('');
+    if(!submit(v))setTimeout(()=>{seq=[];upd()},500);
+  };
+}
+
+function passUI(box,submit,fail){
+  box.innerHTML=`<div class="pw"><div class="field"><input id="pw" type="password" autocomplete="off" placeholder=" "><label>Password</label></div><button class="icon-btn" id="eye">${I.eye}</button></div><div class="row" style="width:100%"><button class="btn fill" id="go">Continue</button></div>`;
+  const pw=box.querySelector('#pw');
+  box.querySelector('#eye').onclick=e=>{const s=pw.type==='password';pw.type=s?'text':'password';e.currentTarget.innerHTML=s?I.eyeoff:I.eye};
+  const go=()=>{if(pw.value.length<4)return fail('Kam se kam 4 character');if(!submit(pw.value))pw.value=''};
+  box.querySelector('#go').onclick=go;
+  pw.onkeydown=e=>{if(e.key==='Enter')go()};
+  setTimeout(()=>pw.focus(),50);
+}
+
+/* ---------- Unlock ---------- */
+function unlock(l){
+  askSecret(l.type,l.name,'Enter '+TYPES[l.type].toLowerCase(),l.secret,()=>{
+    app.innerHTML=bar('Unlocked')+`<div class="lock"><div class="avatar ok">${I.ok}</div><h2>Unlocked</h2><div class="hint"></div><div class="row" style="margin-top:24px"><button class="btn tonal" id="done">Back</button></div></div>`;
+    app.querySelector('.hint').textContent=l.name;
+    bindBar();$('#done').onclick=home;
+  },home);
+}
+
+home();
+</script>
+</body>
+</html>
