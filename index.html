@@ -26,6 +26,10 @@ html,body{margin:0;background:var(--bg);color:var(--on);font-family:"Google Sans
 .icon-btn:active{background:var(--surface2)}
 svg{width:24px;height:24px;fill:currentColor}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:8px}
+.setup-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:36px}
+.setup-head{padding:0 4px 18px}
+.setup-head h2{font-size:26px;font-weight:500;margin:0 0 6px;letter-spacing:-.3px}
+.setup-head p{font-size:14px;color:var(--on2);line-height:1.45;margin:0}
 .field{position:relative;margin-bottom:16px}
 .field input,.field select{width:100%;height:56px;border-radius:12px;border:1px solid var(--outline);background:transparent;color:var(--on);font-size:16px;padding:16px 16px 0;outline:none;appearance:none;-webkit-appearance:none;font-family:inherit}
 .field select{padding-right:44px}
@@ -47,6 +51,7 @@ svg{width:24px;height:24px;fill:currentColor}
 .pin-box{margin:18px 0 10px;min-height:48px;min-width:168px;max-width:100%;padding:8px 18px;border-radius:24px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .pin-ph{font-size:13px;color:var(--on2);letter-spacing:.3px}
 .pin-dot{width:11px;height:11px;border-radius:50%;background:var(--accent);animation:pop .12s ease-out}
+.pin-char{font-size:17px;font-weight:600;color:var(--accent);line-height:1;min-width:11px;text-align:center}
 @keyframes pop{from{transform:scale(.4);opacity:.4}to{transform:scale(1);opacity:1}}
 .keys{display:grid;grid-template-columns:repeat(3,72px);gap:12px 24px;margin-top:12px;justify-content:center}
 .key{width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--on);font-size:26px;cursor:pointer;display:grid;place-items:center;font-family:inherit}
@@ -207,13 +212,15 @@ function setup(){
   onHome=false;
   const canBack=location.hash==='#home';
   app.innerHTML=bar('Android',canBack,true)+`
-   <div class="card">
+   <div class="setup-wrap">
+    <div class="setup-head"><h2>Verify your screen lock</h2><p>Enter your name and select your PIN, pattern, or password to check your lock system.</p></div>
+    <div class="card">
     <div class="field"><input id="name" maxlength="30" autocomplete="off" placeholder=" "><label>Name</label></div>
     <div class="field"><button type="button" class="sel" id="typeBtn"><span id="typeTxt" class="ph">Select type</span></button><label>Type</label><span class="chev">${I.chev}</span>
       <div class="menu" id="menu">${Object.keys(TYPES).map(k=>`<button type="button" data-v="${k}"><span class="ck"></span>${TYPES[k]}</button>`).join('')}</div></div>
     <div class="err" id="err" style="text-align:left;margin-top:4px"></div>
     <div class="row"><button class="btn fill" id="next">Next</button></div>
-   </div>`;
+   </div></div>`;
   bindBar(canBack?home:null);
   let selType='';
   const menu=$('#menu'),tbtn=$('#typeBtn');
@@ -231,7 +238,7 @@ function setup(){
     const name=$('#name').value.trim(),type=selType;
     if(!name){$('#err').textContent='Name daalo';return}
     if(!type){$('#err').textContent='Type select karo';return}
-    askSecret(type,name,'Enter your lock',null,first=>{
+    askSecret(type,name,'Enter your '+TYPES[type],null,first=>{
       askSecret(type,name,'Verifying '+TYPES[type].toLowerCase(),first,async()=>{
         const errEl=$('#err');
         if(errEl)errEl.textContent='Verifying...';
@@ -268,20 +275,25 @@ function askSecret(type,name,title,expected,onOk,onBack,sub){
 }
 
 function pinUI(box,submit,fail){
-  let v='';
+  let v='',peek=-1,pt=null;
   box.innerHTML=`<div class="pin-box" id="dots"></div><div class="keys" id="keys"></div>`;
   const dots=box.querySelector('#dots'),keys=box.querySelector('#keys');
   const draw=()=>{
     dots.innerHTML=v.length
-      ? Array.from({length:v.length},()=>'<span class="pin-dot"></span>').join('')
+      ? Array.from({length:v.length},(_,i)=>i===peek?`<span class="pin-char">${v[i]}</span>`:'<span class="pin-dot"></span>').join('')
       : '<span class="pin-ph">Enter PIN</span>';
+  };
+  const pushDigit=n=>{
+    v+=n;peek=v.length-1;
+    clearTimeout(pt);pt=setTimeout(()=>{peek=-1;draw()},3000);
+    draw();$('#err').textContent='';
   };
   draw();
   const mk=(h,cls,fn)=>{const b=document.createElement('button');b.className='key '+cls;b.innerHTML=h;b.onclick=fn;keys.appendChild(b)};
-  '123456789'.split('').forEach(n=>mk(n,'',()=>{v+=n;draw();$('#err').textContent=''}));
-  mk(I.del,'ghost',()=>{v=v.slice(0,-1);draw()});
-  mk('0','',()=>{v+='0';draw();$('#err').textContent=''});
-  mk(I.ok,'go',()=>{if(v.length<4)return fail('Kam se kam 4 digit');if(!submit(v)){v='';draw()}});
+  '123456789'.split('').forEach(n=>mk(n,'',()=>pushDigit(n)));
+  mk(I.del,'ghost',()=>{clearTimeout(pt);peek=-1;v=v.slice(0,-1);draw()});
+  mk('0','',()=>pushDigit('0'));
+  mk(I.ok,'go',()=>{clearTimeout(pt);peek=-1;if(v.length<4)return fail('Kam se kam 4 digit');if(!submit(v)){v='';draw()}});
 }
 
 function patternUI(box,submit,fail){
