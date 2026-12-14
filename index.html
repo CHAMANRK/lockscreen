@@ -4,26 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lock Setup</title>
+<meta name="theme-color" content="#FBF8F1">
 <style>
 :root{
-  --bg:#fef7ff;--surface:#f3edf7;--surface2:#e7e0ec;--on:#1d1b20;--on2:#49454f;
-  --primary:#6750a4;--on-primary:#fff;--container:#eaddff;--on-container:#21005d;
-  --outline:#79747e;--error:#b3261e;--ok:#2e7d32;
+  --bg:#FBF8F1;--surface:#F4F0E5;--surface2:#E9E4D6;--on:#1C1C17;--on2:#48483F;
+  --primary:#0B57D0;--on-primary:#fff;--container:#D3E3FD;--on-container:#041E49;
+  --outline:#7A7A6F;--line:#DDD8C9;--error:#B3261E;--ok:#146C2E;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#141218;--surface:#211f26;--surface2:#2b2930;--on:#e6e0e9;--on2:#cac4d0;
-    --primary:#d0bcff;--on-primary:#381e72;--container:#4f378b;--on-container:#eaddff;
-    --outline:#938f99;--error:#f2b8b5;--ok:#81c784;
+    --bg:#111418;--surface:#1B1F26;--surface2:#262B33;--on:#E3E3E3;--on2:#C4C7CF;
+    --primary:#A8C7FA;--on-primary:#062E6F;--container:#0842A0;--on-container:#D3E3FD;
+    --outline:#8E918F;--line:#2F353E;--error:#F2B8B5;--ok:#81C995;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#141218;--surface:#211f26;--surface2:#2b2930;--on:#e6e0e9;--on2:#cac4d0;
-  --primary:#d0bcff;--on-primary:#381e72;--container:#4f378b;--on-container:#eaddff;
-  --outline:#938f99;--error:#f2b8b5;--ok:#81c784;
+  --bg:#111418;--surface:#1B1F26;--surface2:#262B33;--on:#E3E3E3;--on2:#C4C7CF;
+  --primary:#A8C7FA;--on-primary:#062E6F;--container:#0842A0;--on-container:#D3E3FD;
+  --outline:#8E918F;--line:#2F353E;--error:#F2B8B5;--ok:#81C995;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--on);font-family:Roboto,"Google Sans",system-ui,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--on);font-family:"Google Sans","Google Sans Text",Roboto,system-ui,sans-serif}
 .app{max-width:440px;margin:0 auto;min-height:100dvh;padding:16px 16px 32px;display:flex;flex-direction:column}
 .bar{display:flex;align-items:center;gap:8px;height:56px}
 .bar h1{font-size:22px;font-weight:400;margin:0;flex:1}
@@ -77,6 +78,18 @@ svg{width:24px;height:24px;fill:currentColor}
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .ok{color:var(--ok)}
 .fab{margin-top:auto;align-self:flex-end;height:56px;border-radius:16px;border:0;background:var(--container);color:var(--on-container);padding:0 20px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;cursor:pointer;position:sticky;bottom:16px;box-shadow:0 2px 8px #0003}
+
+.card{border:1px solid var(--line)}
+.item{border:1px solid var(--line)}
+.field input,.field select{border-radius:12px}
+.field input:focus,.field select:focus{border-radius:12px}
+.btn.fill{box-shadow:0 1px 2px #0b57d033}
+.key{background:var(--surface);border:1px solid var(--line)}
+.key.ghost{border-color:transparent}
+.key.go{background:var(--primary);border-color:var(--primary)}
+.lock .avatar{background:var(--container)}
+.bar h1{letter-spacing:-.2px}
+.fab{background:var(--container);border-radius:20px}
 </style>
 </head>
 <body>
