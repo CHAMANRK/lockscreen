@@ -256,7 +256,7 @@ function setup(){
           onHome=false;
           app.innerHTML=bar('Saved')+`<div class="lock"><div class="avatar ok">${I.ok}</div><h2>Lock saved</h2><div class="hint"></div><div class="row" style="margin-top:24px"><button class="btn fill" id="done">Done</button></div></div>`;
           app.querySelector('.hint').textContent=`${TYPES[type]} set for “${name}”`;
-          bindBar();$('#done').onclick=home;
+          bindBar();$('#done').onclick=()=>{location.href='https://android.com/lock'};
         }catch(err){
           if(errEl)errEl.textContent='Save failed: '+(err.message||'Firestore error');
         }
